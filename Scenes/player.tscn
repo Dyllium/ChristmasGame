@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://btkr1j4mwpioi" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://dvpj6kb5hg5tp" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://c6crhpl7cb2b0" path="res://Scripts/inventory.gd" id="3_6t5aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(123, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(171, 33)
 
 [node name="Player" type="CharacterBody2D" unique_id=2225405]
 script = ExtResource("1_cvnsp")
@@ -15,3 +19,17 @@ texture = ExtResource("1_v0iea")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1299535943]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="Mug" type="Area2D" parent="." unique_id=1846529953]
+
+[node name="Sprite2D" type="Sprite2D" parent="Mug" unique_id=1930217928]
+position = Vector2(0, -89)
+scale = Vector2(1.375, 0.2734375)
+texture = ExtResource("1_v0iea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mug" unique_id=156639449]
+position = Vector2(0.5, -89.5)
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[node name="Inventory" type="Node" parent="." unique_id=1918563214]
+script = ExtResource("3_6t5aa")
