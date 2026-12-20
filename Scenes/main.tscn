@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://b1asshfj2obme"]
 
 [ext_resource type="PackedScene" uid="uid://hnwbe16wd5ei" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://c83qlcy6sbyf" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://be8nrbcg6ev1y" path="res://Scenes/ingredient_spawner.tscn" id="2_bo1nx"]
+[ext_resource type="Script" uid="uid://dbjrlp5mprww4" path="res://Scripts/order_manager.gd" id="3_8gbba"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7u77a"]
 
 [node name="Main" type="Node2D" unique_id=1671277689]
+script = ExtResource("1_jjvhh")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=364454288]
 
@@ -13,4 +17,10 @@ position = Vector2(-2, 533)
 shape = SubResource("WorldBoundaryShape2D_7u77a")
 
 [node name="Player" parent="." unique_id=2225405 instance=ExtResource("1_jjgbg")]
-position = Vector2(571, 244)
+position = Vector2(547, 426)
+
+[node name="IngredientSpawner" parent="." unique_id=1659806307 instance=ExtResource("2_bo1nx")]
+position = Vector2(564, -34)
+
+[node name="OrderManager" type="Node2D" parent="." unique_id=1447860844]
+script = ExtResource("3_8gbba")
