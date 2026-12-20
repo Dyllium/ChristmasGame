@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cc0vccfomac02"]
 
 [ext_resource type="Script" uid="uid://xbodop2g2yua" path="res://Scripts/ingredient.gd" id="1_yox6w"]
+[ext_resource type="Resource" uid="uid://btkmo3lbpro8h" path="res://IngredientItemData/marshmallow.tres" id="2_4mo15"]
 [ext_resource type="Texture2D" uid="uid://dvpj6kb5hg5tp" path="res://icon.svg" id="2_jnuxq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4mo15"]
@@ -9,7 +10,7 @@ size = Vector2(55, 56)
 [node name="Marshmallow" type="Area2D" unique_id=1195458385 node_paths=PackedStringArray("onScreenNotifier")]
 script = ExtResource("1_yox6w")
 onScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
-ingredientName = "marshmallow"
+data = ExtResource("2_4mo15")
 metadata/_custom_type_script = "uid://xbodop2g2yua"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259590758]

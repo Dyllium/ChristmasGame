@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b7r1tmjtyif7d" path="res://Scripts/ingredient_spawner.gd" id="1_67c4o"]
 [ext_resource type="PackedScene" uid="uid://cc0vccfomac02" path="res://Scenes/ingredients/marshmallow.tscn" id="2_c8rca"]
+[ext_resource type="PackedScene" uid="uid://bxo8ch0ugw78e" path="res://Scenes/ingredients/peppermint.tscn" id="3_pknp7"]
+[ext_resource type="PackedScene" uid="uid://bn4fxy2lmbvx4" path="res://Scenes/ingredients/chocolate.tscn" id="4_a8lhh"]
 
 [node name="IngredientSpawner" type="Node2D" unique_id=1659806307]
 script = ExtResource("1_67c4o")
-ingredients = Array[PackedScene]([ExtResource("2_c8rca")])
+ingredients = Array[PackedScene]([ExtResource("2_c8rca"), ExtResource("3_pknp7"), ExtResource("4_a8lhh")])
 
 [node name="Timer" type="Timer" parent="." unique_id=1172189926]
 autostart = true

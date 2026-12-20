@@ -4,11 +4,29 @@
 [ext_resource type="Script" uid="uid://c83qlcy6sbyf" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://be8nrbcg6ev1y" path="res://Scenes/ingredient_spawner.tscn" id="2_bo1nx"]
 [ext_resource type="Script" uid="uid://dbjrlp5mprww4" path="res://Scripts/order_manager.gd" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://brysp5vopmuer" path="res://Scripts/ticket_ui.gd" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://b8i2t8po2j42y" path="res://Scripts/item_data.gd" id="6_ynf5e"]
+[ext_resource type="Resource" uid="uid://6bc6eqerspah" path="res://IngredientItemData/chocolate.tres" id="7_hptm8"]
+[ext_resource type="Resource" uid="uid://btkmo3lbpro8h" path="res://IngredientItemData/marshmallow.tres" id="8_d1ilt"]
+[ext_resource type="Resource" uid="uid://cj5t3shyq18f8" path="res://IngredientItemData/peppermint.tres" id="9_6iyac"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7u77a"]
 
 [node name="Main" type="Node2D" unique_id=1671277689]
 script = ExtResource("1_jjvhh")
+
+[node name="TicketUI" type="Control" parent="." unique_id=1770679649]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_kry3j")
+items = Array[ExtResource("6_ynf5e")]([ExtResource("7_hptm8"), ExtResource("8_d1ilt"), ExtResource("9_6iyac")])
+
+[node name="Ticketbox" type="HBoxContainer" parent="TicketUI" unique_id=275688564]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=364454288]
 
@@ -24,3 +42,5 @@ position = Vector2(564, -34)
 
 [node name="OrderManager" type="Node2D" parent="." unique_id=1447860844]
 script = ExtResource("3_8gbba")
+
+[connection signal="newOrder" from="OrderManager" to="TicketUI" method="_on_order_manager_new_order"]

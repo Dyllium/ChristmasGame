@@ -6,13 +6,32 @@ var currentOrder = {
 	chocolate = 0,
 }
 
-signal orderFailed
+signal clearMug
+signal newOrder(new_order: Dictionary)
+
+func _ready() -> void:
+	new_order()
 
 func check_order(contents: Dictionary, lastItem: String):
 	if contents.get(lastItem, 0) > currentOrder.get(lastItem, 0):
 		print("u suck")
-		orderFailed.emit()
+		new_order()
 	elif contents == currentOrder:
-		print("order completed")
+		print("good job")
+		new_order()
 	else:
 		print("keep going")
+
+func new_order():
+	clearMug.emit()
+	var total: int = 0
+	for key in currentOrder.keys():
+		var amount: int = randi() % 4
+		currentOrder[key] = amount
+		total += amount
+	if total == 0:
+		var pick = currentOrder.keys().pick_random()
+		currentOrder[pick] = 1
+		
+	newOrder.emit(currentOrder)
+	print(currentOrder)

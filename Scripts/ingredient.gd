@@ -1,8 +1,8 @@
 class_name ingredient extends Area2D
 
 @export var onScreenNotifier: VisibleOnScreenNotifier2D
+@export var data: ItemData
 @export var fallSpeed: int = 200
-@export var ingredientName: String = ""
 
 func _ready() -> void:
 	onScreenNotifier.screen_exited.connect(_on_screen_left)

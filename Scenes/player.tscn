@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dvpj6kb5hg5tp" path="res://icon.svg" id="1_v0iea"]
 [ext_resource type="Script" uid="uid://c6crhpl7cb2b0" path="res://Scripts/inventory.gd" id="3_6t5aa"]
 [ext_resource type="Script" uid="uid://cgme1xriuo7ay" path="res://Scripts/mug.gd" id="3_vgqql"]
+[ext_resource type="Script" uid="uid://b8i2t8po2j42y" path="res://Scripts/item_data.gd" id="5_8erm5"]
+[ext_resource type="Resource" uid="uid://6bc6eqerspah" path="res://IngredientItemData/chocolate.tres" id="6_f1ek2"]
+[ext_resource type="Resource" uid="uid://btkmo3lbpro8h" path="res://IngredientItemData/marshmallow.tres" id="7_tx1dd"]
+[ext_resource type="Resource" uid="uid://cj5t3shyq18f8" path="res://IngredientItemData/peppermint.tres" id="8_gymyn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(123, 120)
@@ -35,6 +39,14 @@ shape = SubResource("RectangleShape2D_6t5aa")
 
 [node name="Inventory" type="Node" parent="." unique_id=1918563214]
 script = ExtResource("3_6t5aa")
+items = Array[ExtResource("5_8erm5")]([ExtResource("6_f1ek2"), ExtResource("7_tx1dd"), ExtResource("8_gymyn")])
+
+[node name="Mugbox" type="HBoxContainer" parent="." unique_id=785531288]
+unique_name_in_owner = true
+offset_left = -86.0
+offset_top = -155.0
+offset_right = -46.0
+offset_bottom = -115.0
 
 [connection signal="add_item" from="Mug" to="Inventory" method="_on_mug_add_item"]
 [connection signal="area_entered" from="Mug" to="Mug" method="_on_area_entered"]

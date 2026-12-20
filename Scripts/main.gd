@@ -4,4 +4,4 @@ extends Node2D
 
 func _ready() -> void:
 	inventory.checkOrder.connect(orderManager.check_order)
-	orderManager.orderFailed.connect(inventory.order_failed)
+	orderManager.clearMug.connect(inventory.clear_contents)
