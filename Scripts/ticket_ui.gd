@@ -1,7 +1,6 @@
 extends Control
 
 @onready var ticketbox: HBoxContainer = $Ticketbox
-
 @export var items: Array[ItemData] = []
 
 var lookup: Dictionary = {}

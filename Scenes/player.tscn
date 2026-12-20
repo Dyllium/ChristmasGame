@@ -41,12 +41,5 @@ shape = SubResource("RectangleShape2D_6t5aa")
 script = ExtResource("3_6t5aa")
 items = Array[ExtResource("5_8erm5")]([ExtResource("6_f1ek2"), ExtResource("7_tx1dd"), ExtResource("8_gymyn")])
 
-[node name="Mugbox" type="HBoxContainer" parent="." unique_id=785531288]
-unique_name_in_owner = true
-offset_left = -86.0
-offset_top = -155.0
-offset_right = -46.0
-offset_bottom = -115.0
-
 [connection signal="add_item" from="Mug" to="Inventory" method="_on_mug_add_item"]
 [connection signal="area_entered" from="Mug" to="Mug" method="_on_area_entered"]

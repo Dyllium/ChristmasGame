@@ -1,6 +1,7 @@
 extends Node
 
-@onready var mugbox: HBoxContainer = %Mugbox
+
+@onready var mugbox: HBoxContainer = $"../../UI/Mugbox"
 
 @export var items: Array[ItemData] = []
 
@@ -18,9 +19,6 @@ func _ready() -> void:
 	for item in items:
 		if item != null:
 			lookup[item.ingredient_name] = item
-
-func _process(delta: float) -> void:
-	pass
 
 func _on_mug_add_item(ingredient_name: String) -> void:
 	if mugContents.has(ingredient_name):
