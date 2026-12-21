@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://vcr0lsyde5gx"]
+
+[ext_resource type="Script" uid="uid://butlyqqkm5q1c" path="res://Scripts/hazard_spawner.gd" id="1_ksbx8"]
+[ext_resource type="PackedScene" uid="uid://dvlkwdefall0v" path="res://Scenes/hazards/coal.tscn" id="2_7veob"]
+
+[node name="HazardSpawner" type="Node2D" unique_id=1307810410]
+script = ExtResource("1_ksbx8")
+hazards = Array[PackedScene]([ExtResource("2_7veob")])
+
+[node name="Timer" type="Timer" parent="." unique_id=820773006]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

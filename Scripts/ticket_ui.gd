@@ -1,6 +1,9 @@
 extends Control
 
+@onready var score: Label = $Score
 @onready var ticketbox: HBoxContainer = $Ticketbox
+@onready var main: Node2D = $".."
+
 @export var items: Array[ItemData] = []
 
 var lookup: Dictionary = {}
@@ -34,3 +37,6 @@ func _on_order_manager_new_order(new_order: Dictionary) -> void:
 		ticketbox.add_child(icon)
 		icon.add_child(label)
 		
+
+func _on_order_manager_change_score(amount: int) -> void:
+	score.text = "Score: " + str(main.score)

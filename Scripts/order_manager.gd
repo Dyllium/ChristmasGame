@@ -8,6 +8,7 @@ var currentOrder = {
 
 signal clearMug
 signal newOrder(new_order: Dictionary)
+signal changeScore(amount: int)
 
 func _ready() -> void:
 	new_order()
@@ -18,6 +19,7 @@ func check_order(contents: Dictionary, lastItem: String):
 		new_order()
 	elif contents == currentOrder:
 		print("good job")
+		changeScore.emit(1)
 		new_order()
 	else:
 		print("keep going")
@@ -35,3 +37,7 @@ func new_order():
 		
 	newOrder.emit(currentOrder)
 	print(currentOrder)
+
+func hazard_clear():
+	new_order()
+	changeScore.emit(-1)

@@ -43,3 +43,4 @@ items = Array[ExtResource("5_8erm5")]([ExtResource("6_f1ek2"), ExtResource("7_tx
 
 [connection signal="add_item" from="Mug" to="Inventory" method="_on_mug_add_item"]
 [connection signal="area_entered" from="Mug" to="Mug" method="_on_area_entered"]
+[connection signal="clear_contents" from="Mug" to="Inventory" method="_on_mug_clear_contents"]

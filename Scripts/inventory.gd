@@ -14,6 +14,7 @@ var mugContents = {
 }
 
 signal checkOrder(contents: Dictionary, lastItem: String)
+signal hazardCaught
 
 func _ready() -> void:
 	for item in items:
@@ -29,6 +30,7 @@ func _on_mug_add_item(ingredient_name: String) -> void:
 func clear_contents():
 	for key in mugContents.keys():
 		mugContents[key] = 0
+	visual_mug_content()
 
 func visual_mug_content():
 	for child in mugbox.get_children():
@@ -51,3 +53,8 @@ func visual_mug_content():
 
 		mugbox.add_child(icon)
 		icon.add_child(label)
+
+
+func _on_mug_clear_contents() -> void:
+	clear_contents()
+	hazardCaught.emit()
