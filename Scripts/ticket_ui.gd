@@ -1,7 +1,7 @@
 extends Control
 
 @onready var score: Label = $Score
-@onready var ticketbox: HBoxContainer = $Ticketbox
+@onready var ticketbox: VBoxContainer = $Ticketbox
 @onready var main: Node2D = $".."
 
 @export var items: Array[ItemData] = []
@@ -32,6 +32,7 @@ func _on_order_manager_new_order(new_order: Dictionary) -> void:
 		
 		var label := Label.new()
 		label.text = str(amount)
+		label.modulate = Color(0,0,0)
 		label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT) # corner badge
 
 		ticketbox.add_child(icon)

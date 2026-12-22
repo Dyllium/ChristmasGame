@@ -1,7 +1,7 @@
 extends Node
 
 
-@onready var mugbox: HBoxContainer = $"../../UI/Mugbox"
+@onready var mugbox: VBoxContainer = $"../../UI/Mugbox"
 
 @export var items: Array[ItemData] = []
 
@@ -49,6 +49,7 @@ func visual_mug_content():
 		
 		var label := Label.new()
 		label.text = str(amount)
+		label.modulate = Color(0,0,0)
 		label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT) # corner badge
 
 		mugbox.add_child(icon)

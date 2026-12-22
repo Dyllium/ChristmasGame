@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://hnwbe16wd5ei" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://c83qlcy6sbyf" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://be8nrbcg6ev1y" path="res://Scenes/ingredient_spawner.tscn" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://1amyd51ema0i" path="res://Assets/background.png" id="2_d1ilt"]
 [ext_resource type="Script" uid="uid://dbjrlp5mprww4" path="res://Scripts/order_manager.gd" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://brysp5vopmuer" path="res://Scripts/ticket_ui.gd" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://b8i2t8po2j42y" path="res://Scripts/item_data.gd" id="6_ynf5e"]
@@ -11,10 +12,17 @@
 [ext_resource type="Resource" uid="uid://cj5t3shyq18f8" path="res://IngredientItemData/peppermint.tres" id="9_6iyac"]
 [ext_resource type="PackedScene" uid="uid://vcr0lsyde5gx" path="res://Scenes/hazard_spawner.tscn" id="9_hptm8"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_d1ilt"]
+font_size = 32
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7u77a"]
 
 [node name="Main" type="Node2D" unique_id=1671277689]
 script = ExtResource("1_jjvhh")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1554146178]
+texture = ExtResource("2_d1ilt")
+centered = false
 
 [node name="UI" type="Control" parent="." unique_id=1770679649]
 layout_mode = 3
@@ -24,44 +32,80 @@ offset_bottom = 40.0
 script = ExtResource("5_kry3j")
 items = Array[ExtResource("6_ynf5e")]([ExtResource("7_hptm8"), ExtResource("8_d1ilt"), ExtResource("9_6iyac")])
 
-[node name="Ticketbox" type="HBoxContainer" parent="UI" unique_id=275688564]
+[node name="Ticketbox" type="VBoxContainer" parent="UI" unique_id=726920629]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 34.0
+offset_top = 369.0
+offset_right = 399.0
+offset_bottom = 617.0
 
-[node name="Mugbox" type="HBoxContainer" parent="UI" unique_id=196514150]
+[node name="Mugbox" type="VBoxContainer" parent="UI" unique_id=1666567725]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 48.0
-offset_top = 540.0
-offset_right = 212.0
-offset_bottom = 580.0
+offset_left = 1508.0
+offset_top = 341.0
+offset_right = 1856.0
+offset_bottom = 546.0
 
 [node name="Score" type="Label" parent="UI" unique_id=1727746435]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
-offset_left = 1053.0
-offset_top = 11.0
-offset_right = 1114.0
-offset_bottom = 34.0
+offset_left = 1614.0
+offset_top = 767.0
+offset_right = 1735.0
+offset_bottom = 812.0
 text = "Score: 0"
+label_settings = SubResource("LabelSettings_d1ilt")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=364454288]
+position = Vector2(0, 326)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=554762152]
-position = Vector2(-2, 533)
+position = Vector2(510, 505)
+shape = SubResource("WorldBoundaryShape2D_7u77a")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=632189489]
+position = Vector2(294, 281)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=389083830]
+position = Vector2(137, 518)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_7u77a")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1374198179]
+position = Vector2(0, 326)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1703856242]
+position = Vector2(1468, 458)
+rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_7u77a")
 
 [node name="Player" parent="." unique_id=2225405 instance=ExtResource("1_jjgbg")]
-position = Vector2(547, 426)
+position = Vector2(929, 765)
 
 [node name="IngredientSpawner" parent="." unique_id=1659806307 instance=ExtResource("2_bo1nx")]
 position = Vector2(564, -34)
 
+[node name="Right" type="Marker2D" parent="IngredientSpawner" unique_id=1517055949]
+position = Vector2(-130, 201)
+
+[node name="Left" type="Marker2D" parent="IngredientSpawner" unique_id=1330000581]
+position = Vector2(899, 202)
+
 [node name="HazardSpawner" parent="." unique_id=1307810410 instance=ExtResource("9_hptm8")]
 position = Vector2(561, -34)
 
+[node name="Right" type="Marker2D" parent="HazardSpawner" unique_id=956188200]
+position = Vector2(-127, 201)
+
+[node name="Left" type="Marker2D" parent="HazardSpawner" unique_id=1327665846]
+position = Vector2(903, 202)
+
 [node name="OrderManager" type="Node2D" parent="." unique_id=1447860844]
 script = ExtResource("3_8gbba")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=839993239]
+position = Vector2(1606, 101)
 
 [connection signal="changeScore" from="OrderManager" to="." method="_on_order_manager_change_score"]
 [connection signal="changeScore" from="OrderManager" to="UI" method="_on_order_manager_change_score"]
