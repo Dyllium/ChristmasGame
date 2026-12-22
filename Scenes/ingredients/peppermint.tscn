@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bxo8ch0ugw78e"]
 
 [ext_resource type="Script" uid="uid://xbodop2g2yua" path="res://Scripts/ingredient.gd" id="1_dl3dk"]
-[ext_resource type="Texture2D" uid="uid://dvpj6kb5hg5tp" path="res://icon.svg" id="2_g6a2i"]
 [ext_resource type="Resource" uid="uid://cj5t3shyq18f8" path="res://IngredientItemData/peppermint.tres" id="2_ykr1t"]
+[ext_resource type="Texture2D" uid="uid://c8gxofi1ksmlc" path="res://Assets/peppermint.png" id="3_g6a2i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykr1t"]
-size = Vector2(66, 53)
+size = Vector2(71, 74)
 
 [node name="Peppermint" type="Area2D" unique_id=620480744 node_paths=PackedStringArray("onScreenNotifier")]
 script = ExtResource("1_dl3dk")
@@ -14,12 +14,11 @@ data = ExtResource("2_ykr1t")
 metadata/_custom_type_script = "uid://xbodop2g2yua"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1694408857]
-self_modulate = Color(0.8687662, 0.52233756, 0.84588826, 1)
-scale = Vector2(0.5234375, 0.453125)
-texture = ExtResource("2_g6a2i")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_g6a2i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786642019]
-position = Vector2(-1, -0.5)
+position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_ykr1t")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1347719601]

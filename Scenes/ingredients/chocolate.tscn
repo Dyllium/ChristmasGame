@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xbodop2g2yua" path="res://Scripts/ingredient.gd" id="1_37t65"]
 [ext_resource type="Resource" uid="uid://6bc6eqerspah" path="res://IngredientItemData/chocolate.tres" id="2_ifclc"]
-[ext_resource type="Texture2D" uid="uid://dvpj6kb5hg5tp" path="res://icon.svg" id="2_lthkv"]
+[ext_resource type="Texture2D" uid="uid://eduvt2hcgt2t" path="res://Assets/chocolate.png" id="3_ifclc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_37t65"]
 size = Vector2(72, 77)
@@ -14,10 +14,9 @@ data = ExtResource("2_ifclc")
 metadata/_custom_type_script = "uid://xbodop2g2yua"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1342037191]
-self_modulate = Color(0.4117647, 0.27450982, 0, 1)
 position = Vector2(0.9999981, 0)
 scale = Vector2(0.578125, 0.625)
-texture = ExtResource("2_lthkv")
+texture = ExtResource("3_ifclc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1292805705]
 position = Vector2(1, -0.5)
