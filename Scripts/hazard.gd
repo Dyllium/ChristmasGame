@@ -6,6 +6,7 @@ class_name hazard extends Area2D
 
 func _ready() -> void:
 	onScreenNotifier.screen_exited.connect(_on_screen_left)
+	z_index = -1
 	
 func _process(delta: float) -> void:
 	position.y += fallSpeed * delta
