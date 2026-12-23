@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://hnwbe16wd5ei"]
+
+[ext_resource type="Script" uid="uid://btkr1j4mwpioi" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://b868tai0mxrpe" path="res://Assets/elf.png" id="2_f1ek2"]
+[ext_resource type="Script" uid="uid://c6crhpl7cb2b0" path="res://Scripts/inventory.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://cgme1xriuo7ay" path="res://Scripts/mug.gd" id="3_vgqql"]
+[ext_resource type="Texture2D" uid="uid://omrl4j51j603" path="res://Assets/mug.png" id="4_f1ek2"]
+[ext_resource type="Script" uid="uid://b8i2t8po2j42y" path="res://Scripts/item_data.gd" id="5_8erm5"]
+[ext_resource type="Resource" uid="uid://6bc6eqerspah" path="res://IngredientItemData/chocolate.tres" id="6_f1ek2"]
+[ext_resource type="Resource" uid="uid://btkmo3lbpro8h" path="res://IngredientItemData/marshmallow.tres" id="7_tx1dd"]
+[ext_resource type="Resource" uid="uid://cj5t3shyq18f8" path="res://IngredientItemData/peppermint.tres" id="8_gymyn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(123, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(187.58334, 33)
+
+[node name="Player" type="CharacterBody2D" unique_id=2225405]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_cvnsp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1395837061]
+texture = ExtResource("2_f1ek2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1299535943]
+position = Vector2(-0.5, 18)
+shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="Mug" type="Area2D" parent="." unique_id=1846529953 groups=["mug"]]
+position = Vector2(-1, 11)
+script = ExtResource("3_vgqql")
+
+[node name="Sprite2D" type="Sprite2D" parent="Mug" unique_id=1930217928]
+position = Vector2(23.666666, -189.66667)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("4_f1ek2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mug" unique_id=156639449]
+position = Vector2(-0.79166543, -273.6667)
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[node name="Inventory" type="Node" parent="." unique_id=1918563214]
+script = ExtResource("3_6t5aa")
+items = Array[ExtResource("5_8erm5")]([ExtResource("6_f1ek2"), ExtResource("7_tx1dd"), ExtResource("8_gymyn")])
+
+[connection signal="add_item" from="Mug" to="Inventory" method="_on_mug_add_item"]
+[connection signal="area_entered" from="Mug" to="Mug" method="_on_area_entered"]
+[connection signal="clear_contents" from="Mug" to="Inventory" method="_on_mug_clear_contents"]

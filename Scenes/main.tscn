@@ -11,11 +11,28 @@
 [ext_resource type="Resource" uid="uid://btkmo3lbpro8h" path="res://IngredientItemData/marshmallow.tres" id="8_d1ilt"]
 [ext_resource type="Resource" uid="uid://cj5t3shyq18f8" path="res://IngredientItemData/peppermint.tres" id="9_6iyac"]
 [ext_resource type="PackedScene" uid="uid://vcr0lsyde5gx" path="res://Scenes/hazard_spawner.tscn" id="9_hptm8"]
+[ext_resource type="Texture2D" uid="uid://chiv2v3xaw5e0" path="res://Assets/snowflake.png" id="12_6iyac"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_d1ilt"]
 font_size = 32
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7u77a"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fdnlq"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(500, 100, 1)
+angle_min = 190.6
+angle_max = 720.0
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 50.0
+initial_velocity_max = 90.0
+gravity = Vector3(0, 180, 0)
+scale_min = 0.5
+scale_max = 0.79999995
+turbulence_enabled = true
+turbulence_noise_strength = 2.0
 
 [node name="Main" type="Node2D" unique_id=1671277689]
 script = ExtResource("1_jjvhh")
@@ -106,6 +123,18 @@ script = ExtResource("3_8gbba")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=839993239]
 position = Vector2(1606, 101)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=571455024]
+self_modulate = Color(1, 1, 1, 0.61960787)
+z_index = -1
+position = Vector2(950, 44)
+amount = 50
+texture = ExtResource("12_6iyac")
+lifetime = 18.0
+preprocess = 9.0
+speed_scale = 2.23
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_fdnlq")
 
 [connection signal="changeScore" from="OrderManager" to="." method="_on_order_manager_change_score"]
 [connection signal="changeScore" from="OrderManager" to="UI" method="_on_order_manager_change_score"]
