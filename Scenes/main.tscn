@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://1amyd51ema0i" path="res://Assets/background.png" id="2_d1ilt"]
 [ext_resource type="Script" uid="uid://dbjrlp5mprww4" path="res://Scripts/order_manager.gd" id="3_8gbba"]
 [ext_resource type="Texture2D" uid="uid://by8fembtreq2d" path="res://Assets/middlebackground.png" id="3_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://bsvdgkk4wsk0f" path="res://Assets/orderMenus.png" id="4_jkdf5"]
 [ext_resource type="Script" uid="uid://brysp5vopmuer" path="res://Scripts/ticket_ui.gd" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://b8i2t8po2j42y" path="res://Scripts/item_data.gd" id="6_ynf5e"]
 [ext_resource type="Resource" uid="uid://6bc6eqerspah" path="res://IngredientItemData/chocolate.tres" id="7_hptm8"]
@@ -47,6 +48,10 @@ z_index = -2
 texture = ExtResource("3_fdnlq")
 centered = false
 
+[node name="OrderMenus" type="Sprite2D" parent="." unique_id=426690217]
+texture = ExtResource("4_jkdf5")
+centered = false
+
 [node name="UI" type="Control" parent="." unique_id=1770679649]
 layout_mode = 3
 anchors_preset = 0
@@ -55,20 +60,20 @@ offset_bottom = 40.0
 script = ExtResource("5_kry3j")
 items = Array[ExtResource("6_ynf5e")]([ExtResource("7_hptm8"), ExtResource("8_d1ilt"), ExtResource("9_6iyac")])
 
-[node name="Ticketbox" type="VBoxContainer" parent="UI" unique_id=726920629]
+[node name="Ticketbox" type="HBoxContainer" parent="UI" unique_id=2005455109]
 layout_mode = 0
-offset_left = 34.0
-offset_top = 369.0
-offset_right = 399.0
-offset_bottom = 617.0
+offset_left = 122.0
+offset_top = 390.0
+offset_right = 324.0
+offset_bottom = 530.0
 
-[node name="Mugbox" type="VBoxContainer" parent="UI" unique_id=1666567725]
+[node name="Mugbox" type="HBoxContainer" parent="UI" unique_id=1797451922]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1508.0
-offset_top = 341.0
-offset_right = 1856.0
-offset_bottom = 546.0
+offset_left = 1580.0
+offset_top = 348.0
+offset_right = 1803.0
+offset_bottom = 486.0
 
 [node name="Score" type="Label" parent="UI" unique_id=1727746435]
 modulate = Color(0, 0, 0, 1)

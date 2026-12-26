@@ -19,6 +19,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	move_player(delta)
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
 
 
 func move_player(delta: float):
