@@ -8,4 +8,6 @@ You can play the game at:
 https://chill-dill-studios.itch.io/hot-cocoa-catcher just click the link and it should play in browser :)
 --
 you move with WASD and you catch the ingredients! If you mess up too much you can always press R to restart the game.
+--
+I also did not use any AI for this project, art, code, nothing!
 <img width="1920" height="1080" alt="Poster" src="https://github.com/user-attachments/assets/9f1f0132-b85d-4b56-8bce-d31344f7afc9" />
